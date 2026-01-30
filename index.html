@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coming Soon</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      background: radial-gradient(circle at top, #0f2027, #000);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+      position: relative;
+      padding: 60px 40px;
+      border-radius: 16px;
+      background: rgba(0, 0, 0, 0.55);
+      box-shadow: 0 0 30px rgba(0, 255, 255, 0.2);
+    }
+
+    /* Lampu berjalan */
+    .container::before {
+      content: "";
+      position: absolute;
+      inset: -3px;
+      border-radius: 18px;
+      background: linear-gradient(
+        90deg,
+        #00f2ff,
+        #00ff85,
+        #ff00ff,
+        #00f2ff
+      );
+      background-size: 400% 400%;
+      animation: borderMove 6s linear infinite;
+      z-index: -1;
+    }
+
+    .container::after {
+      content: "";
+      position: absolute;
+      inset: 2px;
+      background: #000;
+      border-radius: 14px;
+      z-index: -1;
+    }
+
+    @keyframes borderMove {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 400% 50%; }
+    }
+
+    h1 {
+      font-size: 3rem;
+      letter-spacing: 4px;
+      margin-bottom: 15px;
+      color: #00f2ff;
+      text-shadow: 0 0 10px #00f2ff, 0 0 30px #00f2ff;
+    }
+
+    p {
+      font-size: 1.1rem;
+      opacity: 0.85;
+      margin-bottom: 30px;
+    }
+
+    /* Countdown */
+    .countdown {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .time-box {
+      background: rgba(0, 255, 255, 0.08);
+      padding: 15px 18px;
+      border-radius: 10px;
+      min-width: 80px;
+      box-shadow: 0 0 15px rgba(0, 255, 255, 0.2);
+    }
+
+    .time-box span {
+      display: block;
+      font-size: 1.8rem;
+      color: #00ffea;
+    }
+
+    .time-box small {
+      font-size: 0.7rem;
+      opacity: 0.7;
+    }
+
+    footer {
+      margin-top: 30px;
+      font-size: 0.75rem;
+      opacity: 0.5;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>COMING SOON</h1>
+    <p>Website kami sedang dalam tahap pengembangan</p>
+
+    <div class="countdown">
+      <div class="time-box">
+        <span id="days">00</span>
+        <small>DAYS</small>
+      </div>
+      <div class="time-box">
+        <span id="hours">00</span>
+        <small>HOURS</small>
+      </div>
+      <div class="time-box">
+        <span id="minutes">00</span>
+        <small>MINUTES</small>
+      </div>
+      <div class="time-box">
+        <span id="seconds">00</span>
+        <small>SECONDS</small>
+      </div>
+    </div>
+
+    <footer>© RELZ MLBB</footer>
+  </div>
+
+  <script>
+    // Target tanggal (ubah sesuai kebutuhan)
+    const targetDate = new Date("2026-06-01 00:00:00").getTime();
+
+    setInterval(() => {
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((distance / (1000 * 60)) % 60);
+      const seconds = Math.floor((distance / 1000) % 60);
+
+      document.getElementById("days").innerText = days;
+      document.getElementById("hours").innerText = hours;
+      document.getElementById("minutes").innerText = minutes;
+      document.getElementById("seconds").innerText = seconds;
+    }, 1000);
+  </script>
+
+</body>
+</html>
